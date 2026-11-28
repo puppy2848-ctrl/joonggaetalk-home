@@ -117,6 +117,17 @@ body.menu-open .nav-toggle i::after{top:0;transform:rotate(-45deg)}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero-lead{margin-top:24px;font-size:17px;line-height:1.78;color:#46536D;max-width:560px}
 .hero-lead b{color:var(--ink);font-weight:600}
+.hero-ask{margin-top:26px;max-width:560px}
+.hero-q{position:relative;padding-left:16px;font-size:18.5px;line-height:1.5;font-weight:700;color:var(--navy);letter-spacing:-.025em}
+.hero-q+.hero-q{margin-top:11px}
+.hero-q::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--blue)}
+.hero-sum{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.62;font-weight:600;color:var(--ink);letter-spacing:-.018em}
+@media (max-width:760px){
+  .hero-ask{margin-top:20px}
+  .hero-q{font-size:16.5px;padding-left:13px;line-height:1.52}
+  .hero-q+.hero-q{margin-top:9px}
+  .hero-sum{margin-top:16px;padding-top:13px;font-size:15px;line-height:1.6}
+}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .cta-note{margin-top:14px;font-size:13.5px;color:var(--muted)}
 .cta-note span+span::before{content:"·";margin:0 8px;color:#B9C3D4}
@@ -993,12 +1004,11 @@ body{font-size:16px}
       <div class="hero-copy">
         <p class="eyebrow">공인중개사 전용 고객관리(CRM) · 자동 알림톡 · 무료 홈페이지</p>
         <h1>신규 광고비만 쏟고,<br><em>기존 고객</em>은 다 놓치시나요?</h1>
-        <p class="hero-lead">
-          <span>사무실 핸드폰에 저장된 고객만 수천 명인데, 정작 관리할 방법이 없으셨죠.</span>
-          <span>중개톡은 <b>계약·만기 일정에 맞춰 모든 고객을 자동으로 관리</b>하고,</span>
-          <span><b>나머지 고객에게도 시세·안부·레터 알림톡을 꾸준히 보내</b> 잊히지 않게 합니다.</span>
-          <span>18년 차 현업 공인중개사가 실무에 꼭 필요한 기능만 담아 직접 만들고 매일 쓰는 프로그램입니다.</span>
-        </p>
+        <div class="hero-ask">
+          <p class="hero-q">내 손님 만기일, 다른 부동산에 뺏기고 계신가요?</p>
+          <p class="hero-q">폰에 저장된 고객 수천 명, 지금 그냥 잠자고 있나요?</p>
+          <p class="hero-sum">계약 한 번 등록하면 만기·안부·실거래가 레터까지 자동으로 나갑니다.</p>
+        </div>
         <div class="cta-row">
           <a class="btn btn-navy btn-lg" href="https://app.joonggaetalk.com">무료로 시작하기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
