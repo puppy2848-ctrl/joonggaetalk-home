@@ -893,6 +893,57 @@ body{font-size:16px}
   .cc-split li{font-size:12px}
   .chart-card figcaption{font-size:11.2px}
 }
+
+/* ── 2종 팝업 (PC 나란히 · 모바일 슬라이드) ── */
+.jgt-pop-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(8,26,62,.64);display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.jgt-pop-backdrop.is-open{display:flex}
+.jgt-pop-wrap{width:100%;max-width:860px;background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(8,26,62,.38);border:1px solid #DCE5F2;font-family:"Pretendard",system-ui,-apple-system,sans-serif;position:relative;animation:jgtPopIn .18s ease-out;margin:auto}
+@keyframes jgtPopIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.jgt-pop-topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:#081A3E;color:#FFFFFF}
+.jgt-pop-topbar-txt{font-size:13px;font-weight:700;color:#CFE0FF;letter-spacing:.01em}
+.jgt-pop-close{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.jgt-pop-close:hover{background:rgba(255,255,255,.18)}
+.jgt-pop-mtabs{display:none}
+.jgt-pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.jgt-pop-card{display:flex;flex-direction:column;justify-content:space-between;padding:24px 26px 22px;background:#FFFFFF}
+.jgt-pop-card+.jgt-pop-card{border-left:1px solid #E2E8F1}
+.jgt-pop-card.is-edu{background:linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 42%)}
+.jgt-pop-badge{display:inline-flex;align-items:center;width:fit-content;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.jgt-pop-badge.blue{background:#E9F1FE;color:#1558C0}
+.jgt-pop-badge.navy{background:#0F2557;color:#FFFFFF}
+.jgt-pop-title{margin:0 0 8px;font-size:21px;line-height:1.34;font-weight:800;letter-spacing:-.02em;color:#0F2557}
+.jgt-pop-desc{margin:0 0 14px;font-size:14px;line-height:1.55;color:#4C5871}
+.jgt-pop-price{background:#0F2557;color:#FFFFFF;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.jgt-pop-price small{font-size:12px;color:#B8CCF2;font-weight:600}
+.jgt-pop-price strong{font-size:20px;font-weight:800;color:#FEE500;letter-spacing:-.02em}
+.jgt-pop-list{list-style:none;margin:0 0 18px;padding:12px 14px;background:#F6F8FB;border:1px solid #E5ECF6;border-radius:10px;display:grid;gap:8px}
+.jgt-pop-list li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.45;color:#101D38;font-weight:600}
+.jgt-pop-dot{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#1E6AE1;color:#FFFFFF;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.jgt-pop-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:10px;font-size:15px;font-weight:800;text-decoration:none;transition:background .15s}
+.jgt-pop-cta.blue{background:#1E6AE1;color:#FFFFFF;border:1px solid #1558C0}
+.jgt-pop-cta.blue:hover{background:#1558C0}
+.jgt-pop-cta.kakao{background:#FEE500;color:#191919;border:1px solid #F0D600}
+.jgt-pop-cta.kakao:hover{background:#FFE91F}
+.jgt-pop-cta svg{width:19px;height:19px;flex:0 0 auto}
+.jgt-pop-dots{display:none}
+.jgt-pop-foot{display:flex;align-items:center;justify-content:space-between;padding:11px 22px;background:#F6F8FB;border-top:1px solid #E2E8F1}
+.jgt-pop-foot button{background:none;border:0;padding:4px 6px;font-size:13px;font-weight:600;color:#5F6B82;cursor:pointer;font-family:inherit}
+.jgt-pop-foot button:hover{color:#101D38}
+@media (max-width:740px){
+  .jgt-pop-wrap{max-width:420px}
+  .jgt-pop-mtabs{display:grid;grid-template-columns:1fr 1fr;background:#EEF2F8;padding:4px;gap:4px;border-bottom:1px solid #E2E8F1}
+  .jgt-pop-mtab{border:0;background:transparent;border-radius:8px;padding:9px 8px;font-size:13px;font-weight:700;color:#5F6B82;cursor:pointer;font-family:inherit}
+  .jgt-pop-mtab.is-active{background:#FFFFFF;color:#0F2557;box-shadow:0 1px 4px rgba(15,37,87,.1)}
+  .jgt-pop-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .jgt-pop-grid::-webkit-scrollbar{display:none}
+  .jgt-pop-card{flex:0 0 100%;width:100%;scroll-snap-align:start;padding:20px 18px 16px}
+  .jgt-pop-card+.jgt-pop-card{border-left:0}
+  .jgt-pop-title{font-size:20px}
+  .jgt-pop-dots{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 0 12px;background:#FFFFFF}
+  .jgt-pop-sdot{width:7px;height:7px;border-radius:999px;background:#D5DFEE;border:0;padding:0;cursor:pointer;transition:width .15s,background .15s}
+  .jgt-pop-sdot.is-active{width:20px;background:#0F2557}
+}
+
 </style>
 </head>
 <body>
@@ -1799,5 +1850,103 @@ body{font-size:16px}
   fetchAll();
 })();
 </script>
+
+<div id="jgtTalkPopup" class="jgt-pop-backdrop" role="dialog" aria-modal="true" aria-label="중개톡 안내 팝업">
+  <div class="jgt-pop-wrap">
+    <div class="jgt-pop-topbar">
+      <span class="jgt-pop-topbar-txt">중개톡 · 공인중개사 실전 안내</span>
+      <button type="button" class="jgt-pop-close" id="jgtPopCloseX" aria-label="팝업 닫기">×</button>
+    </div>
+    <div class="jgt-pop-mtabs" role="tablist" aria-label="안내 선택">
+      <button type="button" class="jgt-pop-mtab is-active" data-slide="0" role="tab" aria-selected="true">1. 비밀노트 교육</button>
+      <button type="button" class="jgt-pop-mtab" data-slide="1" role="tab" aria-selected="false">2. 중개톡 오픈톡방</button>
+    </div>
+    <div class="jgt-pop-grid" id="jgtPopGrid">
+      <div class="jgt-pop-card is-edu">
+        <div>
+          <span class="jgt-pop-badge blue">올해 마지막 소수 모집 · 비밀노트</span>
+          <h2 class="jgt-pop-title">나만 알고 싶은 실전 비법<br>비밀노트 광고·AI 교육</h2>
+          <p class="jgt-pop-desc">수강 중개사들이 "이건 나만 알고 싶다"고 말하는 네이버 파워링크·플레이스 상위 노출과 완전 AI 자동화.</p>
+          <div class="jgt-pop-price">
+            <small>첫 광고주 네이버 50만 원 지원 시</small>
+            <strong>실질 체감 9만 원</strong>
+          </div>
+        </div>
+        <a class="jgt-pop-cta blue" href="https://puppy2848-ctrl.github.io/fly-edu/" target="_blank" rel="noopener">
+          비밀노트 교육 자세히 보기 →
+        </a>
+      </div>
+      <div class="jgt-pop-card">
+        <div>
+          <span class="jgt-pop-badge navy">중개톡 공식 오픈채팅방</span>
+          <h2 class="jgt-pop-title">중개톡 톡방에<br>지금 바로 참여하세요</h2>
+          <p class="jgt-pop-desc">현직 공인중개사분들이 모여 중개톡 활용 팁과 실무 노하우를 나누는 공식 오픈채팅방입니다.</p>
+          <ul class="jgt-pop-list">
+            <li><span class="jgt-pop-dot">✓</span><span>신규 기능·업데이트·공지 가장 먼저 안내</span></li>
+            <li><span class="jgt-pop-dot">✓</span><span>18년 차 현업 중개사·사용자 실시간 소통</span></li>
+          </ul>
+        </div>
+        <a class="jgt-pop-cta kakao" id="jgtPopJoinBtn" href="https://open.kakao.com/o/g7J4MBUi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.63 6.72-.18.67-.66 2.42-.76 2.8-.12.48.18.47.37.34.15-.1 2.43-1.65 3.41-2.32.75.11 1.54.17 2.35.17 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+          중개톡 톡방 가입하기 →
+        </a>
+      </div>
+    </div>
+    <div class="jgt-pop-dots" aria-hidden="true">
+      <button type="button" class="jgt-pop-sdot is-active" data-slide="0"></button>
+      <button type="button" class="jgt-pop-sdot" data-slide="1"></button>
+    </div>
+    <div class="jgt-pop-foot">
+      <button type="button" id="jgtPopTodayBtn">오늘 하루 보지 않기</button>
+      <button type="button" id="jgtPopCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var key='jgt_main_popup_hide_date';
+  var el=document.getElementById('jgtTalkPopup');
+  var grid=document.getElementById('jgtPopGrid');
+  if(!el||!grid) return;
+  var tabs=el.querySelectorAll('.jgt-pop-mtab');
+  var dots=el.querySelectorAll('.jgt-pop-sdot');
+  function todayStr(){
+    var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function closePop(){ el.classList.remove('is-open'); }
+  function setActive(idx){
+    tabs.forEach(function(t,i){ t.classList.toggle('is-active', i===idx); t.setAttribute('aria-selected', i===idx?'true':'false'); });
+    dots.forEach(function(d,i){ d.classList.toggle('is-active', i===idx); });
+  }
+  function goSlide(idx){
+    grid.scrollTo({left: idx * grid.clientWidth, behavior:'smooth'});
+    setActive(idx);
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ goSlide(Number(t.getAttribute('data-slide'))); }); });
+  dots.forEach(function(d){ d.addEventListener('click', function(){ goSlide(Number(d.getAttribute('data-slide'))); }); });
+  grid.addEventListener('scroll', function(){
+    if(grid.clientWidth>0){
+      var idx=Math.round(grid.scrollLeft / grid.clientWidth);
+      setActive(idx);
+    }
+  }, {passive:true});
+  try{
+    if(localStorage.getItem(key)!==todayStr()){
+      setTimeout(function(){ el.classList.add('is-open'); }, 350);
+    }
+  }catch(e){ el.classList.add('is-open'); }
+  document.getElementById('jgtPopCloseX').addEventListener('click', closePop);
+  document.getElementById('jgtPopCloseBtn').addEventListener('click', closePop);
+  document.getElementById('jgtPopTodayBtn').addEventListener('click', function(){
+    try{ localStorage.setItem(key, todayStr()); }catch(e){}
+    closePop();
+  });
+  document.getElementById('jgtPopJoinBtn').addEventListener('click', closePop);
+  el.addEventListener('click', function(e){ if(e.target===el) closePop(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && el.classList.contains('is-open')) closePop(); });
+})();
+</script>
+
 </body>
 </html>
